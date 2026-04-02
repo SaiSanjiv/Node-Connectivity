@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Connectivity Visualizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Vis Network -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="glass-sidebar">
+            <div class="sidebar-header">
+                <h1>Graph Visualizer</h1>
+                <p>Interactive Connectivity DFS Check</p>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <h3>Add Edge</h3>
+                    <div class="input-row">
+                        <input type="number" id="edge-from" placeholder="From Node" min="0">
+                        <input type="number" id="edge-to" placeholder="To Node" min="0">
+                    </div>
+                    <button class="btn btn-primary" onclick="addEdgeUI()">Add Edge</button>
+                    <p class="helper-text">Nodes will be created automatically if they don't exist.</p>
+                </div>
+                
+                <div class="action-group">
+                    <button class="btn btn-magic" onclick="checkConnectivity()">Check Connectivity</button>
+                    <button class="btn btn-secondary" onclick="resetGraph()">Reset Graph</button>
+                </div>
+            </div>
+
+            <div id="status-panel" class="status-panel">
+                <h3>Status</h3>
+                <div id="connectivity-result" class="result neutral">
+                    Ready to evaluate...
+                </div>
+                <div id="dfs-log" class="logs">
+                    - Graph initialized with user sample data. <br>
+                    - Waiting for action.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Visualization Area -->
+        <main class="network-container">
+            <div id="mynetwork"></div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
